@@ -317,7 +317,8 @@ function sellCSS(){
 #showcase .sc-rload{padding:18px;text-align:center;color:#8591A8;font-size:12.5px}
 @media(prefers-reduced-motion:reduce){#showcase .sc-big:after{animation:none;display:none}}
 @media(max-width:360px){#showcase .sc-gets{grid-template-columns:1fr}}
-.login-landing #skelScroll{display:none!important}
+body:has(#showcase) #skelScroll{display:none!important}
+#showcase #skelScroll{display:none!important}
 #showcase .shot{display:block;margin:16px 0 2px}
 #showcase .sc-shot{position:relative;width:min(280px,74vw);margin:0 auto;padding:8px;border-radius:40px;
   background:linear-gradient(160deg,#1b2334,#080d17);border:1px solid rgba(255,255,255,.18);
