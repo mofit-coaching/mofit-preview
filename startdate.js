@@ -55,8 +55,29 @@ const CSS=`
 @media(prefers-reduced-motion:reduce){.mf-start{animation:none}}
 `;
 
+function coachChip(p){
+  /* inside the client: the coach sees and changes the start date in one tap */
+  const main=document.getElementById("main"); if(!main) return;
+  const host=main.lastElementChild; if(!host) return;
+  const tab=(typeof S!=="undefined"&&S&&S.tab)||"";
+  const old=main.querySelector(".mf-sdchip");
+  if(!(S.me&&S.me.role==="coach"&&S.client&&tab==="hub")){ if(old) old.remove(); return; }
+  const d=(S.client.start_date||"");
+  if(old&&old.dataset.d===d) return;
+  if(old) old.remove();
+  if(!document.getElementById("mfSdCSS")){ const st=document.createElement("style"); st.id="mfSdCSS";
+    st.textContent=".mf-sdchip{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;margin:0 0 12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}.mf-sdchip b{font:700 13px/1.4 var(--disp);color:#E6EBF5}.mf-sdchip small{display:block;color:#9AA6BA;font-size:11px}.mf-sdchip button{margin-inline-start:auto;flex:none;font:800 11.5px/1 var(--disp);padding:9px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#C9D3E3;cursor:pointer}";
+    document.head.appendChild(st); }
+  const el=document.createElement("div");
+  el.className="mf-sdchip"; el.dataset.d=d;
+  el.innerHTML=`<div><b>تاريخ بداية الخطة</b><small>${d?arDate(d)+" · الأسبوع "+currentWeek(S.client):"مش متحدد — الحساب من النهارده"}</small></div><button type="button">${d?"تغيير":"حدّد التاريخ"}</button>`;
+  el.querySelector("button").onclick=()=>{ if(window.mfStartDateSheet) window.mfStartDateSheet(S.client); };
+  host.insertBefore(el,host.firstChild);
+}
+
 function paint(){
   const p=who(); if(!p) return;
+  try{ coachChip(p); }catch(e){}
   const tab=(typeof S!=="undefined"&&S&&S.tab)||"home";
   const main=document.getElementById("main"); if(!main) return;
   const host=main.lastElementChild; if(!host) return;
