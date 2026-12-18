@@ -96,6 +96,22 @@ function paint(){
     <p>${dd===1?"باقي يوم واحد":"باقي "+dd+" يوم"}. أول ما اليوم ده يجي، كل حاجة بتبدأ لوحدها من يوم ١.</p>
     <div class="cd"><span>${dd}<small>يوم فاضل</small></span></div>`;
   host.insertBefore(d,host.firstChild);
+  /* nothing to do before day 1: the rest of Home waits behind one tap */
+  const simpleMode=document.documentElement.classList.contains("mf-simple");
+  if(simpleMode&&(tab==="home"||tab==="train")){
+    const others=[...host.children].filter(el=>el!==d);
+    if(others.length){
+      others.forEach(el=>{ el.dataset.mfFold="1"; el.style.display="none"; });
+      const more=document.createElement("button");
+      more.type="button"; more.className="mf-more"; more.textContent="شوف خطتك";
+      more.style.cssText="display:block;width:100%;margin:12px 0 0;padding:12px;border-radius:14px;border:1px dashed rgba(255,255,255,.22);background:transparent;color:#C9D3E3;font:700 13.5px/1.2 var(--disp);cursor:pointer";
+      more.onclick=()=>{ host.querySelectorAll('[data-mf-fold="1"]').forEach(el=>{ el.style.display=""; delete el.dataset.mfFold; }); more.remove(); };
+      d.appendChild(more);
+    }
+  } else if(tab==="home"||tab==="train"){
+    /* full app: only today's workout waits until day 1, everything else stays */
+    host.querySelectorAll(".card.hero").forEach(el=>{ el.style.display="none"; });
+  }
 }
 
 /* ---- coach: set the date from the client's card ---- */
