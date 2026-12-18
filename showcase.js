@@ -370,7 +370,7 @@ function heroBlock(){
       <a class="sc-big sc-rv" href="${esc(href)}" target="_blank" rel="noopener">كلّم الكوتش على واتساب</a>
       <p class="sc-sub2">رسالة جاهزة بتفتحلك واتساب الكوتش. هو اللي بيفعّل حسابك ويكمل معاك.</p>
     </div>
-    <div class="shot sc-rv"><div class="sc-shot"><img src="hero-app2.png" alt="شاشة من تطبيق MO FIT: تمرين النهارده وبرنامج الأسبوع" loading="lazy" width="390" height="828"></div></div>
+    <div class="shot sc-rv"><div class="sc-shot"><img src="hero-app-v2.png" alt="شاشة من تطبيق MO FIT: تمرين النهارده وبرنامج الأسبوع" loading="lazy" width="390" height="828"></div></div>
   </div>`;
 }
 
