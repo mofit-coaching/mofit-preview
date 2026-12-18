@@ -66,7 +66,7 @@ window.mofitResultsCard=async function(host){
     <label class="f">كلام العميل نفسه (اختياري)<textarea id="rQuote" rows="3" maxlength="300" placeholder="اكتب كلامه بالحرف"></textarea></label>
     <label class="f" style="display:flex;gap:10px;align-items:flex-start;background:rgba(255,107,26,.08);border:1px solid rgba(255,146,72,.3);border-radius:14px;padding:12px">
       <input id="rConsent" type="checkbox" style="width:22px;height:22px;flex:none;margin-top:2px">
-      <span><b style="display:block;margin-bottom:4px">العميل موافق إن النتيجة دي تتنشر على الموقع</b><small class="muted">من غير الموافقة دي النتيجة بتتسجل عندك بس، ومش بتظهر لحد.</small></span>
+      <span><b style="display:block;margin-bottom:4px">العميل موافق إن النتيجة دي تتنشر على الموقع</b><small class="muted">النتيجة بتتحفظ عندك في اللوحة على طول. من غير الموافقة دي مش هتظهر على الموقع ولا لأي حد.</small></span>
     </label>
     <button class="btn primary block" id="rSave" style="margin-top:12px">💾 احفظ النتيجة</button>`;
 

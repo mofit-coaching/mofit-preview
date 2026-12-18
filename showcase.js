@@ -348,12 +348,13 @@ async function fillPrices(){
   const box=document.getElementById("scPrices"); if(!box) return;
   let plans=[];
   try{ plans=await loadPlans(); }catch(e){ plans=[]; }
-  if(!plans||!plans.length) plans=(window.PLAN_DEFAULTS||[]);
-  const monthly=["b","s","v"].map(t=>plans.find(p=>p.tier===t&&+p.months===1)).filter(Boolean);
+  if(!plans||!plans.length) plans=(typeof PLAN_DEFAULTS!=="undefined"?PLAN_DEFAULTS:[]);
+  const tierOf=p=>p.tier||String(p.id||"")[0];
+  const monthly=["b","s","v"].map(t=>plans.find(p=>tierOf(p)===t&&+p.months===1)).filter(Boolean);
   if(!monthly.length){ box.innerHTML=""; return; }
   const hot="s";
   box.innerHTML=`<div class="sc-price">${monthly.map(p=>{const t=planTier(p)||{name:"",tag:""};
-    return `<div class="p${p.tier===hot?" hot":""}"><span class="nm2">${esc(t.name)}</span>
+    return `<div class="p${tierOf(p)===hot?" hot":""}"><span class="nm2">${esc(t.name)}</span>
       <span class="pr">${fmt(p.price)}</span><span class="mo">ج.م / شهر</span>
       <span class="tg">${esc((t.tag||"").split("،")[0])}</span></div>`;}).join("")}</div>
     <p class="sc-save">لو دفعت ٣ أو ٦ أو ١٢ شهر، في خصم لحد ٢٥٪ — التفاصيل في تبويب الأسعار.</p>`;
@@ -376,7 +377,7 @@ async function fillResults(){
   if(!rows.length){
     box.innerHTML=`<div class="sc-empty sc-rv in"><div class="ic4">🏅</div>
       <b>النتايج الحقيقية بتظهر هنا</b>
-      <p>لسه مفيش نتيجة منشورة. أي نتيجة بتظهر في المكان ده لازم تكون من عميل حقيقي — بصوره وأرقامه وكلامه — وبي موافقته على النشر.</p>
+      <p>لسه مفيش نتيجة منشورة. الكوتش بيحفظ نتايج العملاء في لوحته، والنتيجة مش بتظهر هنا غير لما العميل يوافق على نشرها.</p>
       <small>مفيش أرقام ولا صور من عندنا.</small></div>`;
     return;
   }

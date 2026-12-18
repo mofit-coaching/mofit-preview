@@ -57,6 +57,8 @@ html.mf-simple #nav button{min-height:60px}
   animation:mfShine 4.2s ease-in-out infinite}
 @keyframes mfShine{0%,60%{left:-70px}100%{left:115%}}
 @media(prefers-reduced-motion:reduce){.mf-hero,.mf-hero .mf-go:after,.mf-hero .mf-k i{animation:none}.mf-hero .mf-go:after{display:none}}
+.mf-more{display:block;width:100%;margin:12px 0 0;padding:12px;border-radius:14px;border:1px dashed rgba(255,255,255,.22);
+  background:transparent;color:#C9D3E3;font:700 13.5px/1.2 var(--disp);cursor:pointer}
 `;
 
 function injectCSS(){
@@ -81,15 +83,15 @@ function heroFor(tab){
   const hero=document.querySelector("#main .card.hero");
   const rest=!!(hero&&/راحة/.test(hero.innerText||""));
   if(tab==="home") return rest
-    ? {k:"يوم راحة",t:"النهارده راحة",p:"مش محتاج تمرين النهارده. جسمك بيرتاح وبيتبني في اليوم ده.",b:"سجّل أكلك النهارده",go:()=>{S.tab="food";render();}}
-    : {k:"تمرين النهارده",t:"يلا نتمرن",p:"افتح تمرين النهارده وسجّل كل مجموعة. اللي بتسجله بيوصل للكوتش على طول.",b:"افتح تمرين النهارده",go:()=>{S.tab="train";render();}};
-  if(tab==="train") return {k:"تمريني",t:"تمرينك جاهز",p:"التمارين تحت واحدة ورا التانية. بعد كل مجموعة اكتب الوزن والتكرار.",b:"روح لأول تمرين",go:()=>{const el=document.getElementById("exList")||document.querySelector("#main .card");el&&el.scrollIntoView({behavior:"smooth",block:"start"});}};
-  if(tab==="food") return {k:"أكلي",t:"سجّل اللي أكلته",p:"كل صنف بتسجله بيتحسب لوحده، وانت شايف فاضل لك كام.",b:"سجّل صنف",go:()=>{
+    ? {k:"يوم راحة",t:"يوم راحة",p:"مش محتاج تمرين النهارده.",b:"سجّل أكلك النهارده",go:()=>{S.tab="food";render();}}
+    : {k:"تمرين النهارده",t:"تمرينك مستنيك",p:"افتح تمرينك وسجّل كل مجموعة.",b:"افتح التمرين",go:()=>{S.tab="train";render();}};
+  if(tab==="train") return {k:"تمريني",t:"تمرينك",p:"التمارين تحت. سجّل الوزن والتكرار بعد كل مجموعة.",b:"روح لأول تمرين",go:()=>{const el=document.getElementById("exList")||document.querySelector("#main .card");el&&el.scrollIntoView({behavior:"smooth",block:"start"});}};
+  if(tab==="food") return {k:"أكلي",t:"سجّل اللي أكلته",p:"كل صنف بيتحسب لوحده.",b:"سجّل صنف",go:()=>{
       const b=[...document.querySelectorAll("#meals button")].find(x=>/سجّل صنف/.test(x.innerText||""));
       if(b) return b.click();
       const m=document.getElementById("meals"); m&&m.scrollIntoView({behavior:"smooth",block:"start"});
     }};
-  if(tab==="habits") return {k:"يومي",t:"سجّل يومك",p:"نومك ومياهك وحالتك. ٣٠ ثانية وخلاص.",b:"افتح دفتر النهارده",go:()=>{
+  if(tab==="habits") return {k:"يومي",t:"سجّل يومك",p:"نومك ومياهك وحالتك.",b:"افتح دفتر النهارده",go:()=>{
       const t=document.querySelector(".hb-tray"); t&&t.scrollIntoView({behavior:"smooth",block:"center"});
     }};
   return null;
@@ -118,6 +120,15 @@ function paint(){
   d.innerHTML=`<div class="mf-k"><i></i>${h.k}</div><h2>${h.t}</h2><p>${h.p}</p><button type="button" class="mf-go">${h.b}</button>`;
   d.querySelector(".mf-go").onclick=e=>{ e.preventDefault(); try{ h.go(); }catch(_){} };
   host.insertBefore(d,host.firstChild);
+  /* one thing to do: on Home everything else waits behind one tap */
+  if(tab==="home"){
+    const keep=[d];
+    [...host.children].forEach(el=>{ if(keep.indexOf(el)<0&&el.id!=="hCI"){ el.dataset.mfFold="1"; el.style.display="none"; } });
+    const more=document.createElement("button");
+    more.type="button"; more.className="mf-more"; more.textContent="شوف باقي يومك";
+    more.onclick=()=>{ host.querySelectorAll('[data-mf-fold="1"]').forEach(el=>{ el.style.display=""; delete el.dataset.mfFold; }); more.remove(); };
+    d.appendChild(more);
+  }
 }
 
 /* ---- fewer screens: the same nav, filtered and renamed in plain Arabic ---- */

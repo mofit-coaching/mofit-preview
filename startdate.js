@@ -72,8 +72,8 @@ function paint(){
   const dd=Math.max(0,s.days);
   d.innerHTML=`<div class="k">بداية الخطة</div>
     <h2>خطتك هتبدأ يوم ${arDate(s.date)}</h2>
-    <p>${dd===1?"باقي يوم واحد":"باقي "+dd+" يوم"}. لحد اليوم ده مفيش تمرين ولا أكل محسوب — تقدر تدخل تتفرج على خطتك، وأول ما اليوم يجي كل حاجة بتبدأ لوحدها من يوم ١.</p>
-    <div class="cd"><span>${dd}<small>يوم</small></span><span>${esc((p.full_name||"").split(" ")[0]||"—")}<small>صاحب الخطة</small></span></div>`;
+    <p>${dd===1?"باقي يوم واحد":"باقي "+dd+" يوم"}. أول ما اليوم ده يجي، كل حاجة بتبدأ لوحدها من يوم ١.</p>
+    <div class="cd"><span>${dd}<small>يوم فاضل</small></span></div>`;
   host.insertBefore(d,host.firstChild);
 }
 
