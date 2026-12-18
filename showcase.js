@@ -326,6 +326,7 @@ function sellCSS(){
   #showcase .sc-hero .sc-counts{max-width:420px;margin-inline-start:0}
   #showcase .sc-hero .sc-big{margin-top:22px;font-size:19px;padding:21px 26px}
   #showcase .sc-hero .sc-sub2{text-align:right}
+  #skelScroll{display:none!important}
   #showcase .sc-shot{display:block;position:relative;width:320px;margin:0 auto;padding:9px;border-radius:44px;
     background:linear-gradient(160deg,#1b2334,#080d17);border:1px solid rgba(255,255,255,.18);
     box-shadow:0 50px 90px -34px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.04) inset}
