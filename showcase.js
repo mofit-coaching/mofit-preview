@@ -209,7 +209,7 @@ const FAQ=[
 ["اشتراكي بيبدأ إمتى؟","اشتراكك بيبدأ من اليوم اللي بتستلم فيه برنامجك، مش من يوم الدفع. يعني ولا يوم من اشتراكك بيضيع وانت مستني، وكل يوم دفعت عليه بتتدرب فيه فعلاً."]];
 function faq(){const q=FAQ.filter(x=>x[1]);
 return `<div class="sc-faq sc-rv">${q.map(([a,b])=>`<details><summary>${esc(a)}</summary><p>${esc(b)}</p></details>`).join("")}</div>`}
-const sec=(eb,h,sub,body)=>`<div class="sc-sec"><div class="sc-eyebrow sc-rv">${eb}</div><h2 class="sc-h sc-rv">${h}</h2>${sub?`<p class="sc-sub sc-rv">${sub}</p>`:""}${body}</div>`;
+const sec=(eb,h,sub,body)=>`<div class="sc-sec">${eb?`<div class="sc-eyebrow sc-rv">${eb}</div>`:""}<h2 class="sc-h sc-rv">${h}</h2>${sub?`<p class="sc-sub sc-rv">${sub}</p>`:""}${body}</div>`;
 function bindBA(el){const hd=el.querySelector(".hd");let drag=false;
 const set=p=>{p=Math.max(4,Math.min(96,p));el.style.setProperty("--p",p+"%");hd.setAttribute("aria-valuenow",Math.round(p))};
 const at=e=>{const r=el.getBoundingClientRect();set((e.clientX-r.left)/r.width*100)};
@@ -317,8 +317,51 @@ function sellCSS(){
 #showcase .sc-rload{padding:18px;text-align:center;color:#8591A8;font-size:12.5px}
 @media(prefers-reduced-motion:reduce){#showcase .sc-big:after{animation:none;display:none}}
 @media(max-width:360px){#showcase .sc-gets{grid-template-columns:1fr}}
+#showcase .sc-shot{display:none}
+@media(min-width:900px){
+  #showcase{max-width:1080px;padding:8px 30px 64px}
+  #showcase .sc-hero{display:grid;grid-template-columns:1fr 340px;gap:44px;align-items:center;margin:6px 0 18px}
+  #showcase .sc-hero .txt{min-width:0}
+  #showcase .sc-hero .sc-tg p{font-size:34px;text-align:right}
+  #showcase .sc-hero .sc-counts{max-width:420px;margin-inline-start:0}
+  #showcase .sc-hero .sc-big{margin-top:22px;font-size:19px;padding:21px 26px}
+  #showcase .sc-hero .sc-sub2{text-align:right}
+  #showcase .sc-shot{display:block;position:relative;width:320px;margin:0 auto;padding:9px;border-radius:44px;
+    background:linear-gradient(160deg,#1b2334,#080d17);border:1px solid rgba(255,255,255,.18);
+    box-shadow:0 50px 90px -34px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.04) inset}
+  #showcase .sc-shot:before{content:"";position:absolute;top:16px;left:50%;width:88px;height:20px;margin-left:-44px;
+    border-radius:99px;background:#05070c;z-index:2;box-shadow:0 1px 0 rgba(255,255,255,.06)}
+  #showcase .sc-shot img{display:block;width:100%;height:auto;border-radius:36px}
+  #showcase .sc-who3{grid-template-columns:repeat(3,1fr)}
+  #showcase .sc-who3 .w{height:100%}
+  #showcase .sc-gets{grid-template-columns:repeat(4,1fr)}
+  #showcase .sc-price{grid-template-columns:repeat(3,1fr);gap:14px}
+  #showcase .sc-price .p{padding:22px 14px 18px}
+  #showcase .sc-price .p .pr{font-size:32px}
+  #showcase .sc-sec{margin-top:56px}
+  #showcase .sc-h{font-size:30px}
+  #showcase .sc-sub{font-size:14px}
+  #showcase .sc-steps{grid-template-columns:repeat(3,1fr)}
+  #showcase .sc-steps:before{display:none}
+  #showcase .sc-faq{grid-template-columns:1fr 1fr;gap:10px}
+  #showcase .sc-qc{flex:0 0 46%}
+  #showcase .sc-rail{grid-template-columns:1fr 1fr;gap:18px}
+  #showcase .sc-big{max-width:420px}
+  #showcase .sc-cta .sc-btn{max-width:420px;margin:0 auto}
+}
 `;
   document.head.appendChild(st);
+}
+
+function heroBlock(){
+  const txt="السلام عليكم كوتش 👋\nعايز أبدأ مع MO FIT، ممكن تقولي إزاي؟";
+  const href=(typeof waLink==="function")?waLink(txt):`https://wa.me/201093047225?text=${encodeURIComponent(txt)}`;
+  return `<div class="sc-hero"><div class="txt">${tagline()}
+      <a class="sc-big sc-rv" href="${esc(href)}" target="_blank" rel="noopener">كلّم الكوتش على واتساب</a>
+      <p class="sc-sub2">رسالة جاهزة بتفتحلك واتساب الكوتش. هو اللي بيفعّل حسابك ويكمل معاك.</p>
+    </div>
+    <div class="shot sc-rv"><div class="sc-shot"><img src="hero-app.png" alt="شاشة من تطبيق MO FIT: تمرين النهارده وبرنامج الأسبوع" loading="lazy" width="390" height="844"></div></div>
+  </div>`;
 }
 
 function whoFor(){
@@ -399,7 +442,7 @@ async function fillResults(){
 window.drawShowcase=function(){const box=document.getElementById("showcase");if(!box||box.dataset.done)return;box.dataset.done=1;
 const hasQ=(SHOWCASE.quotes||[]).length;
 sellCSS();
-box.innerHTML=tagline()+sec("لمين",'لمين <b>ده</b>؟',"لو انت واحد من دول، المكان ده اتعمل عشانك",whoFor())+sec("هتاخد إيه",'هتاخد <b>إيه</b>؟',"أربع حاجات في تطبيق واحد",whatYouGet())+sec("السعر",'بكام <b>الشهر</b>؟',"اختار الباقة اللي تناسبك، والدفع بإنستاباي",priceBlock())+bigCTA()+sec("النتايج",'نتايج <b>حقيقية</b> من متدربينا',"بموافقة كل عميل، ومفيش أي حاجة من عندنا",resultsSlot())+sec("الكوتش",'مين <b>الكوتش</b>؟',"كوتش حقيقي، معتمد، وشهادته متاحة للتحقق",coach())+(SHOWCASE.stats&&SHOWCASE.stats.length?stats().replace('<div class="sc-stats','<div style="margin-top:22px"></div><div class="sc-stats'):"")+(hasQ?sec("كلام العملاء","بيقولوا إيه عننا","",quotes()):"")+sec("إزاي تبدأ","إزاي <b>تبدأ</b>","تلات خطوات وبس",steps())+sec("الدوري",'دوري <b>الأسبوع</b>',"الكوتش بيبدأ الدوري وانت بتختار تشارك، نقاطك من تمرينك والتزامك، وأول 3 ليهم المجد",league())+sec("ادعُ صحابك",'ادعُ صحابك <b>وخد أسبوع هدية</b>',"كل صاحب يشترك من لينكك بيضيفلك أسبوع مجاني",invite())+sec("حاسبات مجانية",'احسب <b>بنفسك</b>',"تلات حاسبات وخريطة عضلات، من غير تسجيل ولا فلوس",(window.mofitAttract?window.mofitAttract.cards()+window.mofitAttract.map():""))+sec("أسئلة","أسئلة <b>ممكن تكون في بالك</b>","هنا عشان تحس إنك في بيتك من أول يوم",faq())+sec("استشارة",'محتاج <b>استشارة مجانية</b>؟',"سيب بياناتك وهدفك، والكوتش هيكلمك ويرد على كل أسئلتك قبل ما تشترك",consult())+`<div class="sc-cta sc-rv"><a class="sc-btn" href="#plans" onclick="loginTab(\'plans\');window.scrollTo({top:0,behavior:"smooth"});return false">ابدأ رحلتك، اشترك دلوقتي</a><p class="sc-note">* النتيجة بتختلف من شخص لآخر.</p></div>`;
+box.innerHTML=heroBlock()+sec("",'لمين <b>ده</b>؟','لمين <b>ده</b>؟',"لو انت واحد من دول، المكان ده اتعمل عشانك",whoFor())+sec("هتاخد إيه",'هتاخد <b>إيه</b>؟',"أربع حاجات في تطبيق واحد",whatYouGet())+sec("السعر",'بكام <b>الشهر</b>؟',"اختار الباقة اللي تناسبك، والدفع بإنستاباي",priceBlock())+sec("النتايج",'نتايج <b>حقيقية</b> من متدربينا',"بموافقة كل عميل، ومفيش أي حاجة من عندنا",resultsSlot())+sec("الكوتش",'مين <b>الكوتش</b>؟',"كوتش حقيقي، معتمد، وشهادته متاحة للتحقق",coach())+(SHOWCASE.stats&&SHOWCASE.stats.length?stats().replace('<div class="sc-stats','<div style="margin-top:22px"></div><div class="sc-stats'):"")+(hasQ?sec("كلام العملاء","بيقولوا إيه عننا","",quotes()):"")+sec("إزاي تبدأ","إزاي <b>تبدأ</b>","تلات خطوات وبس",steps())+sec("الدوري",'دوري <b>الأسبوع</b>',"الكوتش بيبدأ الدوري وانت بتختار تشارك، نقاطك من تمرينك والتزامك، وأول 3 ليهم المجد",league())+sec("ادعُ صحابك",'ادعُ صحابك <b>وخد أسبوع هدية</b>',"كل صاحب يشترك من لينكك بيضيفلك أسبوع مجاني",invite())+sec("حاسبات مجانية",'احسب <b>بنفسك</b>',"تلات حاسبات وخريطة عضلات، من غير تسجيل ولا فلوس",(window.mofitAttract?window.mofitAttract.cards()+window.mofitAttract.map():""))+sec("أسئلة","أسئلة <b>ممكن تكون في بالك</b>","هنا عشان تحس إنك في بيتك من أول يوم",faq())+sec("استشارة",'محتاج <b>استشارة مجانية</b>؟',"سيب بياناتك وهدفك، والكوتش هيكلمك ويرد على كل أسئلتك قبل ما تشترك",consult())+`<div class="sc-cta sc-rv"><a class="sc-btn" href="#plans" onclick="loginTab(\'plans\');window.scrollTo({top:0,behavior:"smooth"});return false">ابدأ رحلتك، اشترك دلوقتي</a><p class="sc-note">* النتيجة بتختلف من شخص لآخر.</p></div>`;
 try{ fillPrices(); fillResults(); }catch(e){}
 box.querySelectorAll(".sc-ba").forEach(bindBA);
 bindConsult(box);
