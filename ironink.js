@@ -226,10 +226,11 @@
     var st=read(main), sig=[st.t>=1,st.f>=.9,st.s>=.9].join(), cur=hero.querySelector('[data-ii-home]');
     if(cur&&cur.getAttribute('data-sig')===sig) return;
     if(cur) cur.remove();
+    if(!st.hasTrain){ var old=hero.querySelector('[data-ii-home]'); if(old) old.remove(); return; }
     var box=document.createElement('div'); box.className='ii-home'; box.setAttribute('data-ii-home','1'); box.setAttribute('data-sig',sig);
     var n=[st.t>=1,st.f>=.9,st.s>=.9].filter(Boolean).length;
     var names=[st.hasTrain?'تمرين':'راحة','أكل','خطوات'];
-    box.innerHTML=build(st)+'<div class="iih-leg">'+[st.t>=1,st.f>=.9,st.s>=.9].map(function(o,i){return '<span class="'+(o?'on':'')+'"><i></i>'+names[i]+'</span>'}).join('')+'</div><p class="iih-cap">رفعة النهارده: <b>'+n+'</b> من <b>3</b> طبقات</p>';
+    box.innerHTML=build(st)+'<div class="iih-leg">'+[st.t>=1,st.f>=.9,st.s>=.9].map(function(o,i){return '<span class="'+(o?'on':'')+'"><i></i>'+names[i]+'</span>'}).join('')+'</div><p class="iih-cap">رفعة النهارده: <b>'+n+'</b> من <b>3</b> مجموعات</p>';
     var h=hero.querySelector('.card-h'); if(h&&h.nextSibling) hero.insertBefore(box,h.nextSibling); else hero.appendChild(box);
   });
 })();
