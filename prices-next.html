@@ -85,23 +85,6 @@ h2.sec small{display:block;margin-top:4px;font:400 12.5px/1.6 "IBM Plex Sans Ara
 .demo .dh .badge2{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;
   font:800 12px/1 "Changa",sans-serif;background:rgba(255,138,61,.18);border:1px solid rgba(255,138,61,.45);color:#FFB070}
 .demo .dh h2{margin-top:8px;font:800 19px/1.45 "Changa",sans-serif}
-.dtile{display:grid;gap:0;border-radius:24px;overflow:hidden;background:rgba(12,19,36,.72);
-  border:1px solid rgba(255,255,255,.13);box-shadow:0 18px 44px rgba(0,0,0,.35)}
-.dshot{position:relative;background:linear-gradient(165deg,#0B1424,#101A2E 60%,#151427)}
-.dshot svg{display:block;width:100%;height:auto}
-.dbody{padding:12px 14px 14px}
-.dbody b{display:block;font:800 16.5px/1.5 "Changa",sans-serif}
-.dbody p{margin-top:5px;font-size:13px;line-height:1.75;color:#C2CCDB}
-.dlab{display:inline-block;margin-top:8px;padding:5px 10px;border-radius:99px;font:800 11px/1 "Changa",sans-serif;
-  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#AEB9CC}
-.meals{padding:11px 12px 8px;display:grid;gap:7px}
-.meal{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 11px;border-radius:13px;
-  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1)}
-.meal .mn{font:800 13.5px/1.5 "Changa",sans-serif}
-.meal .mn small{display:block;font:400 11.5px/1.6 "IBM Plex Sans Arabic",sans-serif;color:#9FABC0}
-.meal .mv{font:800 13px/1.4 "Changa",sans-serif;color:#FFC46B;white-space:nowrap;text-align:left}
-.meal .mv small{display:block;font:700 11px/1.6 "IBM Plex Sans Arabic",sans-serif;color:#9FABC0}
-.mtot{display:flex;align-items:center;justify-content:space-between;margin:2px 4px 6px;font:800 12.5px/1.6 "Changa",sans-serif;color:#CBD5E3}
 .oneway{margin-top:16px;padding:14px 16px;border-radius:18px;background:rgba(255,107,26,.10);
   border:1px solid rgba(255,138,61,.38);font-size:13px;line-height:1.85;color:#E7EEF8}
 .oneway b{color:#FFC46B}
@@ -136,17 +119,43 @@ body{background-attachment:fixed}
 .pkg .pp b{font-size:20px}
 .sec{position:relative;margin-top:26px;font-size:20px}
 .sec small{display:block;margin-top:4px;font-weight:400;font-size:12px;color:#8C99AE}
-.dtile{border-radius:26px;border:1px solid rgba(255,255,255,.13);
-  box-shadow:0 26px 60px -34px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.07)}
-.dshot.phone{display:grid;place-items:center;padding:16px 0 6px;
-  background:radial-gradient(90% 70% at 50% 0%,rgba(255,107,26,.16),transparent 62%),linear-gradient(180deg,#0B1424,#0A1120)}
-.phoneframe{position:relative;width:210px;aspect-ratio:9/16;border-radius:26px;overflow:hidden;
-  border:2px solid rgba(255,255,255,.16);box-shadow:0 24px 50px -18px rgba(0,0,0,.95),0 0 0 6px rgba(255,255,255,.03);
-  background:#000}
+/* ---------- demo + meal example: side by side, compact ---------- */
+.duo{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:start;padding:12px;border-radius:24px;
+  background:linear-gradient(170deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 26px 60px -34px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.08)}
+.vcol{display:grid;gap:7px;justify-items:center}
+.phoneframe{width:100%;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#000;
+  border:2px solid rgba(255,255,255,.16);box-shadow:0 16px 36px -16px rgba(0,0,0,.95)}
 .phoneframe video{width:100%;height:100%;object-fit:cover;display:block}
+.vlab{font:800 9.5px/1.55 "Changa",sans-serif;color:#AEB9CC;text-align:center}
+.mcol{display:grid;gap:6px;min-width:0}
+.mhead{font:800 12.5px/1.5 "Changa",sans-serif;color:#FFC46B}
+.mcard{padding:7px 9px;border-radius:13px;
+  background:linear-gradient(170deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.11)}
+.mrow1{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.mname{font:800 12.5px/1.4 "Changa",sans-serif;color:#fff}
+.mkcal{font:800 13px/1.2 "Changa",sans-serif;color:#FFC46B;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mkcal small{font:700 9.5px/1 "IBM Plex Sans Arabic",sans-serif;color:#9FABC0}
+.mitems{margin-top:2px;font-size:11px;line-height:1.6;color:#A9B4C8}
+.mmac{margin-top:4px;display:flex;gap:4px;flex-wrap:wrap;font:700 10px/1.4 "IBM Plex Sans Arabic",sans-serif;
+  color:#C9D3E2;font-variant-numeric:tabular-nums}
+.mmac span{padding:1px 4px;border-radius:6px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);white-space:nowrap}
+.mtot{padding:7px 9px;border-radius:12px;background:rgba(255,107,26,.10);border:1px solid rgba(255,138,61,.35);
+  font:800 10.5px/1.7 "Changa",sans-serif;color:#E7EEF8;font-variant-numeric:tabular-nums}
+.mlab{font-size:9.5px;line-height:1.6;color:#8591A8}
 @media(min-width:760px){
-  .demo{grid-template-columns:1fr 1fr;gap:14px}
-  .demo .dh{grid-column:1/-1}
+  .duo{grid-template-columns:208px 1fr;gap:16px;padding:16px;border-radius:26px}
+  .phoneframe{border-radius:22px}
+  .mcol{grid-template-columns:1fr 1fr;gap:10px}
+  .mhead,.mtot,.mlab{grid-column:1/-1}
+  .mname{font-size:14.5px}
+  .mkcal{font-size:15px}
+  .mitems{font-size:12px}
+  .mmac{font-size:10.5px}
+  .mtot{font-size:12px}
+  .mlab{font-size:11px}
 }
 </style>
 </head>
@@ -167,34 +176,40 @@ body{background-attachment:fixed}
 <section class="demo">
     <div class="dh">
       <span class="badge2">شوف التطبيق شغال</span>
-      <h2>شوف محرك التحليل بتاع التطبيق شغال على فيديو.</h2>
+      <h2>تحليل حقيقي للحركة، وأكل من اللي بتاكله فعلاً.</h2>
     </div>
 
-    <div class="dtile">
-      <div class="dshot phone">
+    <div class="duo">
+      <div class="vcol">
         <div class="phoneframe">
           <video src="squat-analysis.mp4" autoplay muted loop playsinline preload="metadata" poster="squat-analysis-poster.jpg"></video>
         </div>
+        <div class="vlab">تحليل من محرك MO FIT على فيديو Pexels · ديمو مش نتيجة عميل</div>
       </div>
-      <div class="dbody">
-        <b>تحليل السكوات على الفيديو</b>
-        <p>ترفع فيديو للتمرين، التطبيق يحط الزوايا على جسمك ويوريك الركبة والظهر محتاجين تعديل فين.</p>
-        <span class="dlab">فيديو من مكتبة Pexels، والزوايا والعظم اللي عليه ناتجة من محرك تحليل MO FIT على الفيديو ده · مش نتيجة عميل</span>
+      <div class="mcol">
+        <div class="mhead">مثال أكل يوم</div>
+      <div class="mcard">
+        <div class="mrow1"><span class="mname">فطار</span><span class="mkcal">600<small> كالوري</small></span></div>
+        <div class="mitems">200جم جبنة قريش · 2 بيضة · ملعقة زيت زيتون · 2 توست بني</div>
+        <div class="mmac"><span>42 بروتين</span><span>34 كارب</span><span>33 دهن</span></div>
       </div>
-    </div>
-
-    <div class="dtile">
-      <div class="dshot">
-<div class="meals">
-  <div class="meal"><span class="mn">فطار<small>فول مدمس + طعمية + عيش بلدي</small></span><span class="mv">480<small>22 جم بروتين</small></span></div>
-  <div class="meal"><span class="mn">غدا<small>فراخ مشوية + رز + سلطة</small></span><span class="mv">620<small>48 جم بروتين</small></span></div>
-  <div class="meal"><span class="mn">عشا<small>جبنة قريش + عيش + خيار</small></span><span class="mv">310<small>28 جم بروتين</small></span></div>
-  <div class="mtot"><span>إجمالي اليوم</span><span>1410 كالوري · 98 جم بروتين</span></div>
-</div></div>
-      <div class="dbody">
-        <b>أكل مصري جوه الخطة</b>
-        <p>فول وطعمية وفراخ ورز وجبنة قريش، بالسعرات والبروتين، مش وجبات مش هتلاقيها في بيتك.</p>
-        <span class="dlab">مثال تجريبي</span>
+      <div class="mcard">
+        <div class="mrow1"><span class="mname">غدا</span><span class="mkcal">635<small> كالوري</small></span></div>
+        <div class="mitems">200جم فراخ مشوية · كوب رز مطبوخ · سلطة بملعقة زيت زيتون</div>
+        <div class="mmac"><span>68 بروتين</span><span>50 كارب</span><span>18 دهن</span></div>
+      </div>
+      <div class="mcard">
+        <div class="mrow1"><span class="mname">عشا</span><span class="mkcal">460<small> كالوري</small></span></div>
+        <div class="mitems">3 بيض مسلوق · 100جم جبنة قريش · 2 توست بني · خيار وطماطم</div>
+        <div class="mmac"><span>37 بروتين</span><span>31 كارب</span><span>20 دهن</span></div>
+      </div>
+      <div class="mcard">
+        <div class="mrow1"><span class="mname">سناك</span><span class="mkcal">345<small> كالوري</small></span></div>
+        <div class="mitems">200جم زبادي · موزة · 15جم لوز</div>
+        <div class="mmac"><span>24 بروتين</span><span>38 كارب</span><span>11 دهن</span></div>
+      </div>
+        <div class="mtot">إجمالي اليوم · 2,040 كالوري · 171 بروتين · 153 كارب · 82 دهن</div>
+        <div class="mlab">مثال توضيحي بكميات ثابتة · مش خطة عميل</div>
       </div>
     </div>
   </section>
