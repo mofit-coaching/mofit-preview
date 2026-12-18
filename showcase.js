@@ -258,9 +258,148 @@ d.innerHTML=`<div class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="M4.
 });
 }
 
+
+/* ======================================================================
+   Landing page that sells (Dec 18, 2026).
+   Order: who it is for -> what the client gets -> the price -> one WhatsApp
+   action -> real client results (consent only, empty state otherwise) ->
+   then everything else (coach, steps, league, invite, free tools, FAQ,
+   consult). Prices are read from the app's own price table, never typed
+   here. Nothing moves inside the app itself.
+   ====================================================================== */
+function sellCSS(){
+  if(document.getElementById("scSellCSS")) return;
+  const st=document.createElement("style"); st.id="scSellCSS";
+  st.textContent=`
+#showcase .sc-who3{display:grid;gap:10px}
+#showcase .sc-who3 .w{display:flex;gap:12px;align-items:flex-start;padding:14px 15px;border-radius:18px;
+  background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.1)}
+#showcase .sc-who3 .w i{flex:none;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-size:17px;
+  background:rgba(255,107,26,.16);border:1px solid rgba(255,146,72,.35)}
+#showcase .sc-who3 .w b{display:block;font:800 15px/1.4 var(--disp);color:#fff;margin-bottom:3px}
+#showcase .sc-who3 .w span{font-size:13px;color:#A9B4C8;line-height:1.7}
+#showcase .sc-gets{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#showcase .sc-gets .g{padding:15px 13px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09)}
+#showcase .sc-gets .g b{display:block;font:800 14px/1.4 var(--disp);color:#fff;margin:8px 0 4px}
+#showcase .sc-gets .g span{font-size:12px;color:#9AA6BA;line-height:1.65}
+#showcase .sc-gets .g i{font-size:22px;font-style:normal}
+#showcase .sc-price{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#showcase .sc-price .p{position:relative;padding:16px 8px 14px;border-radius:18px;text-align:center;
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.1);overflow:hidden}
+#showcase .sc-price .p.hot{background:linear-gradient(180deg,rgba(255,107,26,.24),rgba(255,107,26,.05));border-color:rgba(255,146,72,.5)}
+#showcase .sc-price .p:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#FF6B1A,transparent)}
+#showcase .sc-price .p .nm2{display:block;font:800 12.5px/1.3 var(--disp);color:#E6EBF5;min-height:34px}
+#showcase .sc-price .p .pr{display:block;margin-top:6px;font:800 25px/1 var(--font-num,system-ui);direction:ltr;
+  background:linear-gradient(180deg,#FFD08A,#FF6B1A);-webkit-background-clip:text;background-clip:text;color:transparent}
+#showcase .sc-price .p .mo{display:block;margin-top:5px;font-size:11px;color:#9AA6BA}
+#showcase .sc-price .p .tg{display:block;margin-top:9px;font-size:10.5px;color:#B6C0D2;line-height:1.5;min-height:30px}
+#showcase .sc-price .p.hot .tg{color:#FFC46B}
+#showcase .sc-save{margin:12px 0 0;text-align:center;font-size:12px;color:#FFB070;font-weight:700}
+#showcase .sc-big{display:block;width:100%;margin-top:12px;padding:19px 18px;border-radius:20px;border:0;cursor:pointer;
+  font:800 18px/1.2 var(--disp);color:#fff;text-decoration:none;text-align:center;
+  background:linear-gradient(135deg,#FF5A0A,#FFA24D);
+  box-shadow:0 18px 38px -14px rgba(255,107,26,.85),inset 0 1px 0 rgba(255,255,255,.4);position:relative;overflow:hidden}
+#showcase .sc-big:after{content:"";position:absolute;top:0;bottom:0;left:-80px;width:60px;transform:skewX(-20deg);
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);animation:scsh 4.4s ease-in-out infinite}
+#showcase .sc-sub2{margin:10px 0 0;text-align:center;font-size:12px;color:#8591A8}
+#showcase .sc-empty{padding:26px 18px;border-radius:22px;text-align:center;
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
+  border:1px dashed rgba(255,146,72,.4)}
+#showcase .sc-empty .ic4{font-size:30px;line-height:1}
+#showcase .sc-empty b{display:block;margin:10px 0 6px;font:800 16px/1.5 var(--disp);color:#fff}
+#showcase .sc-empty p{margin:0;font-size:13px;line-height:1.85;color:#A9B4C8}
+#showcase .sc-empty small{display:block;margin-top:10px;font-size:11px;color:#8591A8}
+#showcase .sc-res-num{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;justify-content:center}
+#showcase .sc-res-num span{padding:5px 10px;border-radius:99px;font-size:11.5px;font-weight:700;color:#FFD9B0;
+  background:rgba(255,107,26,.14);border:1px solid rgba(255,146,72,.3)}
+#showcase .sc-res-q{margin:10px 4px 0;font-size:13px;line-height:1.8;color:#D6DEEC}
+#showcase .sc-res-q b{color:#FFB070}
+#showcase .sc-rload{padding:18px;text-align:center;color:#8591A8;font-size:12.5px}
+@media(prefers-reduced-motion:reduce){#showcase .sc-big:after{animation:none;display:none}}
+@media(max-width:360px){#showcase .sc-gets{grid-template-columns:1fr}}
+`;
+  document.head.appendChild(st);
+}
+
+function whoFor(){
+  const rows=[
+    ["🚶","عايز تبدأ ومش عارف منين","مش محتاج تعرف حاجة عن التمرين. هتوصلك خطة كل يوم، وانت بتعمل اللي مكتوب."],
+    ["🔁","بتتمرن من غير خطة","التمرين من غير نظام بيعمل تعب من غير نتيجة. هنا كل أسبوع مبني على اللي قبله."],
+    ["🤝","مش عايز تبقى لوحدك","الكوتش بيشوف تسجيلاتك ويراجعك كل أسبوع، مش شرط تحكيله كل حاجة بنفسك."]
+  ];
+  return `<div class="sc-who3">${rows.map(([i,t,d])=>`<div class="w sc-rv"><i>${i}</i><div><b>${esc(t)}</b><span>${esc(d)}</span></div></div>`).join("")}</div>`;
+}
+
+function whatYouGet(){
+  const rows=[
+    ["🏋️","برنامج تمرين ليك","كل يوم بتمارينه وأوزانه، وفيديو لكل تمرين."],
+    ["🍽️","نظام غذائي محسوب","سعراتك وماكروزك بالجرام، وأكل مصري في قاعدة البيانات."],
+    ["📈","متابعة أسبوعية","الكوتش بيراجع وزنك وصورك وتقدمك ويعدّل معاك."],
+    ["💬","كل ده في تطبيق واحد","تسجيل، شات مع الكوتش، وتقدمك قدام عينك."]
+  ];
+  return `<div class="sc-gets">${rows.map(([i,t,d])=>`<div class="g sc-rv"><i>${i}</i><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join("")}</div>`;
+}
+
+/* prices come from the app's own price table (price_plans), same numbers as the prices page */
+function priceBlock(){
+  return `<div id="scPrices"><div class="sc-rload">بنجيب الأسعار...</div></div>`;
+}
+async function fillPrices(){
+  const box=document.getElementById("scPrices"); if(!box) return;
+  let plans=[];
+  try{ plans=await loadPlans(); }catch(e){ plans=[]; }
+  if(!plans||!plans.length) plans=(window.PLAN_DEFAULTS||[]);
+  const monthly=["b","s","v"].map(t=>plans.find(p=>p.tier===t&&+p.months===1)).filter(Boolean);
+  if(!monthly.length){ box.innerHTML=""; return; }
+  const hot="s";
+  box.innerHTML=`<div class="sc-price">${monthly.map(p=>{const t=planTier(p)||{name:"",tag:""};
+    return `<div class="p${p.tier===hot?" hot":""}"><span class="nm2">${esc(t.name)}</span>
+      <span class="pr">${fmt(p.price)}</span><span class="mo">ج.م / شهر</span>
+      <span class="tg">${esc((t.tag||"").split("،")[0])}</span></div>`;}).join("")}</div>
+    <p class="sc-save">لو دفعت ٣ أو ٦ أو ١٢ شهر، في خصم لحد ٢٥٪ — التفاصيل في تبويب الأسعار.</p>`;
+}
+
+function bigCTA(){
+  const txt="السلام عليكم كوتش 👋\nعايز أبدأ مع MO FIT، ممكن تقولي إزاي؟";
+  const href=(typeof waLink==="function")?waLink(txt):`https://wa.me/201093047225?text=${encodeURIComponent(txt)}`;
+  return `<div class="sc-sec"><a class="sc-big sc-rv" href="${esc(href)}" target="_blank" rel="noopener">💬 ابدأ دلوقتي على واتساب</a>
+    <p class="sc-sub2">رسالة جاهزة بتفتحلك واتساب الكوتش. هو اللي بيفعّل حسابك ويكمل معاك.</p></div>`;
+}
+
+/* real client results only. Nothing uploaded = a deliberate empty state. */
+function resultsSlot(){
+  return `<div id="scResults"><div class="sc-rload">بنجهّز نتايج العملاء...</div></div>`;
+}
+async function fillResults(){
+  const box=document.getElementById("scResults"); if(!box) return;
+  const rows=(window.mofitLoadResults?await window.mofitLoadResults():[])||[];
+  if(!rows.length){
+    box.innerHTML=`<div class="sc-empty sc-rv in"><div class="ic4">🏅</div>
+      <b>النتايج الحقيقية بتظهر هنا</b>
+      <p>لسه مفيش نتيجة منشورة. أي نتيجة بتظهر في المكان ده لازم تكون من عميل حقيقي — بصوره وأرقامه وكلامه — وبي موافقته على النشر.</p>
+      <small>مفيش أرقام ولا صور من عندنا.</small></div>`;
+    return;
+  }
+  box.innerHTML=`<div class="sc-rail">${rows.map(r=>{
+    const b=r.before_url, a=r.after_url;
+    const pair=(b&&a)?`<div class="sc-ba" tabindex="-1">
+        <div class="lay bef"><img src="${esc(b)}" alt="قبل" loading="lazy"></div>
+        <div class="lay aft"><img src="${esc(a)}" alt="بعد" loading="lazy"></div>
+        <span class="tag b">قبل</span><span class="tag a">بعد</span>
+        <div class="hd" role="slider" tabindex="0" aria-label="قارن قبل وبعد" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i>‹›</i></div></div>`:
+      (a?`<div class="sc-ba" style="--p:96%"><div class="lay aft"><img src="${esc(a)}" alt="بعد" loading="lazy"></div><span class="tag a">بعد</span></div>`:"");
+    const nums=(r.numbers||[]).length?`<div class="sc-res-num">${r.numbers.map(n=>`<span>${esc(n.l)}: ${esc(n.v)}</span>`).join("")}</div>`:"";
+    const q=r.quote?`<p class="sc-res-q">«${esc(r.quote)}»${r.label?` <b>— ${esc(r.label)}</b>`:""}</p>`:"";
+    return `<div class="sc-rv in">${pair}${(r.stat||r.label)?`<div class="sc-cap"><b>${esc(r.label||"")}</b><span>${esc(r.stat||"")}</span></div>`:""}${nums}${q}</div>`;
+  }).join("")}</div>`;
+  box.querySelectorAll(".sc-ba").forEach(bindBA);
+}
+
 window.drawShowcase=function(){const box=document.getElementById("showcase");if(!box||box.dataset.done)return;box.dataset.done=1;
-const hasR=(SHOWCASE.results||[]).length, hasQ=(SHOWCASE.quotes||[]).length;
-box.innerHTML=tagline()+sec("THE COACH",'مين <b>الكوتش</b>؟',"كوتش حقيقي، معتمد، وشهادته متاحة للتحقق",coach())+(hasR?sec("RESULTS",'نتايج <b>حقيقية</b> من متدربينا',hasR?"اسحب وقارن قبل وبعد":"اسحب وقارن - صور التحوّلات بتتنشر هنا بموافقة كل عميل",results()):"")+(SHOWCASE.stats&&SHOWCASE.stats.length?stats().replace('<div class="sc-stats','<div style="margin-top:22px"></div><div class="sc-stats'):"")+(hasQ?sec("VOICES","بيقولوا إيه عننا","",quotes()):"")+sec("HOW IT WORKS","إزاي <b>تبدأ</b>","تلات خطوات وبس",steps())+sec("LEAGUE",'دوري <b>الأسبوع</b>',"الكوتش بيبدأ الدوري وانت بتختار تشارك، نقاطك من تمرينك والتزامك، وأول 3 ليهم المجد",league())+sec("INVITE FRIENDS",'ادعُ صحابك <b>وخد أسبوع هدية</b>',"كل صاحب يشترك من لينكك بيضيفلك أسبوع مجاني",invite())+sec("FREE TOOLS",'احسب <b>بنفسك</b>',"تلات حاسبات وخريطة عضلات، من غير تسجيل ولا فلوس",(window.mofitAttract?window.mofitAttract.cards()+window.mofitAttract.map():""))+sec("FAQ","أسئلة <b>ممكن تكون في بالك</b>","هنا عشان تحس إنك في بيتك من أول يوم",faq())+sec("FREE CONSULT",'محتاج <b>استشارة مجانية</b>؟',"سيب بياناتك وهدفك، والكوتش هيكلمك ويرد على كل أسئلتك قبل ما تشترك",consult())+`<div class="sc-cta sc-rv"><a class="sc-btn" href="#plans" onclick="loginTab('plans');window.scrollTo({top:0,behavior:'smooth'});return false">ابدأ رحلتك، اشترك دلوقتي</a><p class="sc-note">* النتيجة بتختلف من شخص لآخر.</p></div>`;
+const hasQ=(SHOWCASE.quotes||[]).length;
+sellCSS();
+box.innerHTML=tagline()+sec("WHO IT IS FOR",'لمين <b>ده</b>؟',"لو انت واحد من دول، المكان ده اتعمل عشانك",whoFor())+sec("WHAT YOU GET",'هتاخد <b>إيه</b>؟',"أربع حاجات في تطبيق واحد",whatYouGet())+sec("PRICE",'بكام <b>الشهر</b>؟',"اختار الباقة اللي تناسبك، والدفع بإنستاباي",priceBlock())+bigCTA()+sec("RESULTS",'نتايج <b>حقيقية</b> من متدربينا',"بموافقة كل عميل، ومفيش أي حاجة من عندنا",resultsSlot())+sec("THE COACH",'مين <b>الكوتش</b>؟',"كوتش حقيقي، معتمد، وشهادته متاحة للتحقق",coach())+(SHOWCASE.stats&&SHOWCASE.stats.length?stats().replace('<div class="sc-stats','<div style="margin-top:22px"></div><div class="sc-stats'):"")+(hasQ?sec("VOICES","بيقولوا إيه عننا","",quotes()):"")+sec("HOW IT WORKS","إزاي <b>تبدأ</b>","تلات خطوات وبس",steps())+sec("LEAGUE",'دوري <b>الأسبوع</b>',"الكوتش بيبدأ الدوري وانت بتختار تشارك، نقاطك من تمرينك والتزامك، وأول 3 ليهم المجد",league())+sec("INVITE FRIENDS",'ادعُ صحابك <b>وخد أسبوع هدية</b>',"كل صاحب يشترك من لينكك بيضيفلك أسبوع مجاني",invite())+sec("FREE TOOLS",'احسب <b>بنفسك</b>',"تلات حاسبات وخريطة عضلات، من غير تسجيل ولا فلوس",(window.mofitAttract?window.mofitAttract.cards()+window.mofitAttract.map():""))+sec("FAQ","أسئلة <b>ممكن تكون في بالك</b>","هنا عشان تحس إنك في بيتك من أول يوم",faq())+sec("FREE CONSULT",'محتاج <b>استشارة مجانية</b>؟',"سيب بياناتك وهدفك، والكوتش هيكلمك ويرد على كل أسئلتك قبل ما تشترك",consult())+`<div class="sc-cta sc-rv"><a class="sc-btn" href="#plans" onclick="loginTab(\'plans\');window.scrollTo({top:0,behavior:"smooth"});return false">ابدأ رحلتك، اشترك دلوقتي</a><p class="sc-note">* النتيجة بتختلف من شخص لآخر.</p></div>`;
+try{ fillPrices(); fillResults(); }catch(e){}
 box.querySelectorAll(".sc-ba").forEach(bindBA);
 bindConsult(box);
 if(window.mofitAttract&&window.mofitAttract.enhance) window.mofitAttract.enhance(box);
