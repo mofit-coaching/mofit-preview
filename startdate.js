@@ -91,10 +91,12 @@ function paint(){
   const d=document.createElement("div");
   d.className="mf-start"; d.dataset.d=s.date; d.dataset.t=tab;
   const dd=Math.max(0,s.days);
+  const daysWord=(n)=> n===1?"يوم واحد": n===2?"يومين": (n>=3&&n<=10)?n+" أيام": n+" يوم";
+  const left=(n)=> n===1?"باقي يوم واحد": n===2?"باقي يومين": "باقي "+n+" أيام";
   d.innerHTML=`<div class="k">بداية الخطة</div>
     <h2>خطتك هتبدأ يوم ${arDate(s.date)}</h2>
-    <p>${dd===1?"باقي يوم واحد":"باقي "+dd+" يوم"}. أول ما اليوم ده يجي، كل حاجة بتبدأ لوحدها من يوم ١.</p>
-    <div class="cd"><span>${dd}<small>يوم فاضل</small></span></div>`;
+    <p>${left(dd)} على بداية خطتك. أول ما اليوم ده يجي، كل حاجة بتبدأ لوحدها من يوم 1.</p>
+    <div class="cd"><span>${dd}<small>${dd===1?"يوم فاضل":(dd===2?"يومين فاضلين":(dd>=3&&dd<=10?"أيام فاضلة":"يوم فاضل"))}</small></span></div>`;
   host.insertBefore(d,host.firstChild);
   /* nothing to do before day 1: the rest of Home waits behind one tap */
   const simpleMode=document.documentElement.classList.contains("mf-simple");
