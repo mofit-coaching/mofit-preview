@@ -317,11 +317,19 @@ function sellCSS(){
 #showcase .sc-rload{padding:18px;text-align:center;color:#8591A8;font-size:12.5px}
 @media(prefers-reduced-motion:reduce){#showcase .sc-big:after{animation:none;display:none}}
 @media(max-width:360px){#showcase .sc-gets{grid-template-columns:1fr}}
-#showcase .sc-shot{display:none}
+.login-landing #skelScroll{display:none!important}
+#showcase .shot{display:block;margin:16px 0 2px}
+#showcase .sc-shot{position:relative;width:min(280px,74vw);margin:0 auto;padding:8px;border-radius:40px;
+  background:linear-gradient(160deg,#1b2334,#080d17);border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 34px 60px -30px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.04) inset}
+#showcase .sc-shot:before{content:"";position:absolute;top:14px;left:50%;width:78px;height:18px;margin-left:-39px;
+  border-radius:99px;background:#05070c;z-index:2;box-shadow:0 1px 0 rgba(255,255,255,.06)}
+#showcase .sc-shot img{display:block;width:100%;height:auto;border-radius:33px}
 @media(min-width:900px){
   #showcase{max-width:1080px;padding:8px 30px 64px}
   #showcase .sc-hero{display:grid;grid-template-columns:1fr 340px;gap:44px;align-items:center;margin:6px 0 18px}
   #showcase .sc-hero .txt{min-width:0}
+  #showcase .sc-hero .shot{margin:0}
   #showcase .sc-hero .sc-tg p{font-size:34px;text-align:right}
   #showcase .sc-hero .sc-counts{max-width:420px;margin-inline-start:0}
   #showcase .sc-hero .sc-big{margin-top:22px;font-size:19px;padding:21px 26px}
@@ -361,7 +369,7 @@ function heroBlock(){
       <a class="sc-big sc-rv" href="${esc(href)}" target="_blank" rel="noopener">كلّم الكوتش على واتساب</a>
       <p class="sc-sub2">رسالة جاهزة بتفتحلك واتساب الكوتش. هو اللي بيفعّل حسابك ويكمل معاك.</p>
     </div>
-    <div class="shot sc-rv"><div class="sc-shot"><img src="hero-app.png" alt="شاشة من تطبيق MO FIT: تمرين النهارده وبرنامج الأسبوع" loading="lazy" width="390" height="844"></div></div>
+    <div class="shot sc-rv"><div class="sc-shot"><img src="hero-app2.png" alt="شاشة من تطبيق MO FIT: تمرين النهارده وبرنامج الأسبوع" loading="lazy" width="390" height="828"></div></div>
   </div>`;
 }
 
