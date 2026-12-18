@@ -157,6 +157,25 @@ body{background-attachment:fixed}
   .mtot{font-size:12px}
   .mlab{font-size:11px}
 }
+/* ---------- compact packages + single CTA route ---------- */
+.pkgs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 6px;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 34px);mask-image:linear-gradient(to right,transparent 0,#000 34px)}
+.pkgs::-webkit-scrollbar{display:none}
+.pkgs .pkg{flex:0 0 91%;scroll-snap-align:center;margin-top:0}
+.pkgswipe{margin-top:4px;text-align:center;font:700 11.5px/1.7 "IBM Plex Sans Arabic",sans-serif;color:#8C99AE}
+.pkg .prow{padding:9px 10px}
+.pkg .pp b{font-size:17px}
+.altroute{margin-top:10px;text-align:center;font-size:12px;line-height:1.8;color:#A9B4C8}
+.altroute a{color:#FFB070;text-decoration:underline}
+@media(min-width:1000px){
+  .wrap{max-width:1060px}
+  .pkgs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;overflow:visible;padding:0;-webkit-mask-image:none;mask-image:none}
+  .pkgs .pkg{flex:none}
+  .pkgswipe{display:none}
+  .duo{grid-template-columns:250px 1fr}
+  .hero2 .benefit{font-size:21px}
+}
 </style>
 </head>
 <body>
@@ -189,27 +208,27 @@ body{background-attachment:fixed}
       <div class="mcol">
         <div class="mhead">مثال أكل يوم</div>
       <div class="mcard">
-        <div class="mrow1"><span class="mname">فطار</span><span class="mkcal">600<small> كالوري</small></span></div>
-        <div class="mitems">200جم جبنة قريش · 2 بيضة · ملعقة زيت زيتون · 2 توست بني</div>
-        <div class="mmac"><span>42 بروتين</span><span>34 كارب</span><span>33 دهن</span></div>
+        <div class="mrow1"><span class="mname">فطار</span><span class="mkcal">580<small> كالوري</small></span></div>
+        <div class="mitems">200جم جبنة قريش 2% · 2 بيضة · ملعقة زيت زيتون · 2 توست بني (60جم)</div>
+        <div class="mmac"><span>42 بروتين</span><span>35 كارب</span><span>30 دهن</span></div>
       </div>
       <div class="mcard">
-        <div class="mrow1"><span class="mname">غدا</span><span class="mkcal">635<small> كالوري</small></span></div>
-        <div class="mitems">200جم فراخ مشوية · كوب رز مطبوخ · سلطة بملعقة زيت زيتون</div>
-        <div class="mmac"><span>68 بروتين</span><span>50 كارب</span><span>18 دهن</span></div>
+        <div class="mrow1"><span class="mname">غدا</span><span class="mkcal">675<small> كالوري</small></span></div>
+        <div class="mitems">200جم فراخ مشوية مطبوخة · كوب رز مطبوخ · سلطة بملعقة زيت زيتون</div>
+        <div class="mmac"><span>67 بروتين</span><span>51 كارب</span><span>21 دهن</span></div>
       </div>
       <div class="mcard">
-        <div class="mrow1"><span class="mname">عشا</span><span class="mkcal">460<small> كالوري</small></span></div>
+        <div class="mrow1"><span class="mname">عشا</span><span class="mkcal">480<small> كالوري</small></span></div>
         <div class="mitems">3 بيض مسلوق · 100جم جبنة قريش · 2 توست بني · خيار وطماطم</div>
-        <div class="mmac"><span>37 بروتين</span><span>31 كارب</span><span>20 دهن</span></div>
+        <div class="mmac"><span>39 بروتين</span><span>37 كارب</span><span>19 دهن</span></div>
       </div>
       <div class="mcard">
-        <div class="mrow1"><span class="mname">سناك</span><span class="mkcal">345<small> كالوري</small></span></div>
-        <div class="mitems">200جم زبادي · موزة · 15جم لوز</div>
-        <div class="mmac"><span>24 بروتين</span><span>38 كارب</span><span>11 دهن</span></div>
+        <div class="mrow1"><span class="mname">سناك</span><span class="mkcal">325<small> كالوري</small></span></div>
+        <div class="mitems">200جم زبادي يوناني · موزة · 15جم لوز</div>
+        <div class="mmac"><span>25 بروتين</span><span>37 كارب</span><span>9 دهن</span></div>
       </div>
-        <div class="mtot">إجمالي اليوم · 2,040 كالوري · 171 بروتين · 153 كارب · 82 دهن</div>
-        <div class="mlab">مثال توضيحي بكميات ثابتة · مش خطة عميل</div>
+        <div class="mtot">إجمالي اليوم · 2,060 كالوري · 173 بروتين · 160 كارب · 79 دهن</div>
+        <div class="mlab">مثال توضيحي بكميات ثابتة · قيم USDA FoodData Central · مش خطة عميل</div>
       </div>
     </div>
   </section>
@@ -226,12 +245,13 @@ body{background-attachment:fixed}
     </ul>
     <div class="care">الباقة دي <b>برنامج من غير متابعة</b>. لو عايز متابعة أسبوعية وشات مع الكوتش، اختار باقة المتابعة تحت.</div>
     <div class="cta">
-      <a class="btn primary" href="/form">املا الاستمارة وابدأ</a>
-      <a class="btn wa" href="https://wa.me/201093047225?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%83%D9%88%D8%AA%D8%B4%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83" target="_blank" rel="noopener">كلّم الكوتش</a>
+      <a class="btn primary" href="https://wa.me/201093047225?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%83%D9%88%D8%AA%D8%B4%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%A8%D8%AF%D8%A3%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D9%88%D8%A7%D9%84%D8%AF%D9%81%D8%B9" target="_blank" rel="noopener">كلّمني على واتساب عشان نبدأ</a>
     </div>
+    <p class="altroute">لو تحب تبدأ بنفسك، <a href="/form">املا استمارة الانضمام</a> وأنا بمراجعها وبكلّمك على واتساب.</p>
   </section>
 
   <h2 class="sec">كل الباقات<small>نفس البرنامج، والفرق في المتابعة</small></h2>
+  <div class="pkgs">
   <section class="pkg" id="pkg-b">
       <h3>البرنامج</h3>
       <p class="pdesc">برنامج تمرين ونظام أكل مخصص لهدفك، من غير متابعة.</p>
@@ -256,7 +276,7 @@ body{background-attachment:fixed}
           <span class="pp"><b>500</b> ج.م <small>16.7 ج.م في اليوم</small></span>
         </div><div class="prow">
           <span class="pm">3 شهور</span>
-          <span class="pp"><b>1275</b> ج.م <s>1500</s><small>14.2 ج.م في اليوم</small></span>
+          <span class="pp"><b>1350</b> ج.م <s>1500</s><small>15.0 ج.م في اليوم</small></span>
         </div><div class="prow">
           <span class="pm">6 شهور</span>
           <span class="pp"><b>2550</b> ج.م <s>3000</s><small>14.2 ج.م في اليوم</small></span>
@@ -282,6 +302,9 @@ body{background-attachment:fixed}
         </div>
     </section>
 
+  </div>
+  <p class="pkgswipe">اسحب تشوف باقتين كمان ←</p>
+
   <h2 class="sec">إزاي تبدأ<small>3 خطوات وبس</small></h2>
   <div class="steps">
     <div class="step"><b>1</b><span>املا استمارة الانضمام — بياناتك وهدفك ومستواك وحالتك الصحية.</span></div>
@@ -290,8 +313,9 @@ body{background-attachment:fixed}
   </div>
 
   <div class="cta" style="margin-top:18px">
-    <a class="btn primary" href="/form">املا استمارة الانضمام</a>
+    <a class="btn primary" href="https://wa.me/201093047225?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%83%D9%88%D8%AA%D8%B4%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%A8%D8%AF%D8%A3%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D9%88%D8%A7%D9%84%D8%AF%D9%81%D8%B9" target="_blank" rel="noopener">كلّمني على واتساب عشان نبدأ</a>
   </div>
+  <p class="altroute">أو <a href="/form">املا استمارة الانضمام</a> لو تحب تبدأ بنفسك.</p>
 
   <p class="note">الأسعار والدفع بيتأكدوا مع الكوتش على واتساب قبل تجهيز البرنامج.<br>
   <a href="/links.html">كل لينكات MO FIT</a></p>
