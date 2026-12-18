@@ -83,8 +83,8 @@ function heroFor(tab){
   const hero=document.querySelector("#main .card.hero");
   const rest=!!(hero&&/راحة/.test(hero.innerText||""));
   if(tab==="home") return rest
-    ? {k:"يوم راحة",t:"يوم راحة",p:"مش محتاج تمرين النهارده.",b:"سجّل أكلك النهارده",go:()=>{S.tab="food";render();}}
-    : {k:"تمرين النهارده",t:"تمرينك مستنيك",p:"افتح تمرينك وسجّل كل مجموعة.",b:"افتح التمرين",go:()=>{S.tab="train";render();}};
+    ? {k:"النهارده",t:"يوم راحة",p:"مش محتاج تمرين النهارده.",b:"سجّل أكلك النهارده",go:()=>{S.tab="food";render();}}
+    : {k:"النهارده",t:"تمرينك مستنيك",p:"افتح تمرينك وسجّل كل مجموعة.",b:"افتح التمرين",go:()=>{S.tab="train";render();}};
   if(tab==="train") return {k:"تمريني",t:"تمرينك",p:"التمارين تحت. سجّل الوزن والتكرار بعد كل مجموعة.",b:"روح لأول تمرين",go:()=>{const el=document.getElementById("exList")||document.querySelector("#main .card");el&&el.scrollIntoView({behavior:"smooth",block:"start"});}};
   if(tab==="food") return {k:"أكلي",t:"سجّل اللي أكلته",p:"كل صنف بيتحسب لوحده.",b:"سجّل صنف",go:()=>{
       const b=[...document.querySelectorAll("#meals button")].find(x=>/سجّل صنف/.test(x.innerText||""));
@@ -123,7 +123,7 @@ function paint(){
   /* one thing to do: on Home everything else waits behind one tap */
   if(tab==="home"){
     const keep=[d];
-    [...host.children].forEach(el=>{ if(keep.indexOf(el)<0&&el.id!=="hCI"){ el.dataset.mfFold="1"; el.style.display="none"; } });
+    [...host.children].forEach(el=>{ if(keep.indexOf(el)<0){ el.dataset.mfFold="1"; el.style.display="none"; } });
     const more=document.createElement("button");
     more.type="button"; more.className="mf-more"; more.textContent="شوف باقي يومك";
     more.onclick=()=>{ host.querySelectorAll('[data-mf-fold="1"]').forEach(el=>{ el.style.display=""; delete el.dataset.mfFold; }); more.remove(); };
